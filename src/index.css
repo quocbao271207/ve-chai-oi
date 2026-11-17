@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "@fontsource/be-vietnam-pro/400.css";
+@import "@fontsource/be-vietnam-pro/500.css";
+@import "@fontsource/be-vietnam-pro/600.css";
+@import "@fontsource/be-vietnam-pro/700.css";
+@import "@fontsource/be-vietnam-pro/800.css";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-900: #07432C;
+  --color-brand-800: #0A5638;
+  --color-brand-700: #0E6B47;
+  --color-brand-600: #13855A;
+  --color-brand-500: #1FA06D;
+  --color-brand-300: #8FD6B3;
+  --color-brand-100: #DDF3E8;
+  --color-brand-50: #EEF8F2;
+
+  --color-sun-600: #D99A0B;
+  --color-sun-500: #F5B82E;
+  --color-sun-300: #FAD77F;
+  --color-sun-100: #FFF1CC;
+
+  --color-flame-500: #F06A3F;
+  --color-flame-100: #FDE6DC;
+
+  --color-sky-600: #1E63B5;
+  --color-sky-100: #E3EEFB;
+
+  --color-ink: #17251E;
+  --color-ink-2: #4A5A52;
+  --color-ink-3: #7D8B84;
+  --color-paper: #F7F4EC;
+  --color-paper-2: #EFEADD;
+  --color-line: #E6E0D2;
+
+  --shadow-card: 0 1px 2px rgb(23 37 30 / 0.04), 0 4px 16px -6px rgb(23 37 30 / 0.10);
+  --shadow-float: 0 10px 30px -8px rgb(14 107 71 / 0.45);
+  --shadow-sheet: 0 -8px 32px -8px rgb(23 37 30 / 0.22);
+
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-scan: scan 1.8s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+}
+
+@keyframes pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes scan {
+  0% { top: 0%; }
+  50% { top: calc(100% - 3px); }
+  100% { top: 0%; }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.6); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2.5px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Leaflet tinh chỉnh ---------- */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: #EAE6DA;
+}
+.leaflet-tile-pane {
+  filter: saturate(0.45) brightness(1.06) contrast(0.92) sepia(0.08);
+}
+.leaflet-control-attribution {
+  font-size: 9px;
+  background: rgb(255 255 255 / 0.7) !important;
+  border-radius: 6px 0 0 0;
+}
+.leaflet-control-zoom {
+  border: none !important;
+  box-shadow: var(--shadow-card) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+.leaflet-control-zoom a {
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  color: var(--color-ink) !important;
+}
+.vc-pin {
+  background: none !important;
+  border: none !important;
+}
+.vc-tooltip {
+  background: var(--color-ink);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 11px;
+  padding: 3px 8px;
+  box-shadow: none;
+}
+.vc-tooltip::before {
+  display: none;
+}
+.vc-zone-label {
+  background: none !important;
+  border: none !important;
+}

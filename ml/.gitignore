@@ -1,0 +1,8 @@
+datasets/
+runs/
+*.pt
+*.onnx
+*.tflite
+__pycache__/
+.venv/
+colab/*.zip

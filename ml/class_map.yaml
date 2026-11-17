@@ -1,0 +1,121 @@
+# Ve Chai Ơi! – bảng lớp + bảng ánh xạ từ các bộ dữ liệu công khai
+# Class list + mapping tables from public datasets.
+# KHÔNG đổi thứ tự / id: trùng với MATERIALS trong server/detect.ts.
+
+classes:
+  0: pet       # chai nhựa PET trong (nước suối, nước ngọt)
+  1: can       # lon nhôm (bia, nước ngọt)
+  2: glass     # chai/lọ thuỷ tinh
+  3: carton    # thùng/hộp carton, bìa cứng
+  4: paper     # giấy báo, giấy văn phòng, sách vở (đơn vị đếm: 1 xấp ~1 kg)
+  5: hdpe      # nhựa cứng đục: can sữa, chai dầu gội, chai nước giặt, xô
+  6: metal     # sắt thép, nồi chảo, kim loại vụn (không phải lon nhôm)
+  7: ewaste    # đồ điện tử nhỏ: điện thoại, sạc, quạt nhỏ, bàn phím
+  8: tetra     # hộp giấy sữa/nước uống (Tetra Pak)
+  9: battery   # pin rời – rác nguy hại
+
+# Giá ước tính (VND / 1 vật) – dùng trong eval_detector.py
+prices_vnd:
+  pet: 132
+  can: 420
+  glass: 525
+  carton: 1050
+  paper: 4000
+  hdpe: 420
+  metal: 4000
+  ewaste: 8000
+  tetra: 0
+  battery: 0
+
+# ---------------------------------------------------------------------------
+# TACO (http://tacodataset.org, github.com/pedropro/TACO)
+# Tên category đúng như trong annotations.json (phân biệt hoa/thường).
+# Bản chính thức có 60 category; 4 tên cuối nhóm "bag" (Produce/Cereal/Bread bag,
+# Retort pouch) xuất hiện trong detector/taco_config/map_*.csv – vẫn liệt kê cho đủ.
+# Giá trị: id lớp của mình, hoặc null = bỏ qua (không ghi nhãn, ảnh vẫn được dùng).
+# ---------------------------------------------------------------------------
+taco:
+  Aluminium foil: null
+  Battery: 9
+  Aluminium blister pack: null
+  Carded blister pack: null
+  Other plastic bottle: 5        # chai nhựa đục/màu (nước giặt, dầu gội) – đa số HDPE/PP
+  Clear plastic bottle: 0
+  Glass bottle: 2
+  Plastic bottle cap: null
+  Metal bottle cap: null
+  Broken glass: null             # mảnh vỡ, không đếm theo chai
+  Food Can: 6                    # lon đồ hộp bằng thép -> sắt vụn
+  Aerosol: 6                     # bình xịt -> bán theo sắt vụn
+  Drink can: 1
+  Toilet tube: null
+  Other carton: 3                # hộp giấy bìa (hộp bánh, hộp ngũ cốc)
+  Egg carton: null               # khay trứng bột giấy – ve chai ít mua
+  Drink carton: 8
+  Corrugated carton: 3
+  Meal carton: null              # hộp đựng đồ ăn, thường dính dầu mỡ
+  Pizza box: 3
+  Paper cup: null
+  Disposable plastic cup: null
+  Foam cup: null
+  Glass cup: null                # ly thuỷ tinh: không phải chai/lọ, giá khác
+  Other plastic cup: null
+  Food waste: null
+  Glass jar: 2
+  Plastic lid: null
+  Metal lid: null
+  Other plastic: null
+  Magazine paper: 4
+  Tissues: null
+  Wrapping paper: 4
+  Normal paper: 4
+  Paper bag: 4
+  Plastified paper bag: null
+  Plastic film: null
+  Six pack rings: null
+  Garbage bag: null
+  Other plastic wrapper: null
+  Single-use carrier bag: null
+  Polypropylene bag: null
+  Crisp packet: null
+  Spread tub: null
+  Tupperware: 5                  # hộp nhựa cứng
+  Disposable food container: null
+  Foam food container: null
+  Other plastic container: 5     # hộp/can nhựa cứng
+  Plastic glooves: null          # (sic) đúng chính tả trong TACO
+  Plastic utensils: null
+  Pop tab: null
+  Rope & strings: null
+  Scrap metal: 6
+  Shoe: null
+  Squeezable tube: null
+  Plastic straw: null
+  Paper straw: null
+  Styrofoam piece: null
+  Unlabeled litter: null
+  Cigarette: null
+  Produce bag: null
+  Cereal bag: null
+  Bread bag: null
+  Retort pouch: null
+
+# ---------------------------------------------------------------------------
+# Drinking Waste Classification (Kaggle: arkadiyhacks/drinking-waste-classification)
+# Tên file ảnh bắt đầu bằng tiền tố loại: AluCan..., Glass..., HDPEM..., PET...
+# Thứ tự id lớp gốc trong file .txt CHƯA xác minh được -> script mặc định suy ra
+# lớp từ tiền tố tên file (mỗi ảnh chỉ chứa một loại vật).
+# ---------------------------------------------------------------------------
+drinking_waste:
+  AluCan: 1   # Aluminium cans
+  Glass: 2    # Glass bottles
+  PET: 0      # PET bottles
+  HDPEM: 5    # HDPE milk bottles
+
+# Roboflow "Plastic recyclable detection" (Aluminum Can, HDPE Plastic, PET Bottle, UHT-Box)
+# – dùng khi export YOLO từ Roboflow rồi remap bằng drinking_waste_to_yolo.py --names-map.
+roboflow_plastic_recyclable:
+  Aluminum Can: 1
+  HDPE Plastic: 5
+  PET Bottle: 0
+  UHT-Box: 8

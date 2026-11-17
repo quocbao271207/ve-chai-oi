@@ -1,0 +1,21 @@
+# Ultralytics dataset config – Ve Chai Ơi!
+# Lưu ý: ultralytics hiểu "path" tương đối theo thư mục datasets_dir trong settings của nó,
+# KHÔNG theo vị trí file này. scripts/train_yolo.py tự đổi "path" thành đường dẫn tuyệt đối.
+# Note: train_yolo.py rewrites `path` to an absolute path before training.
+path: datasets/yolo        # (tương đối với thư mục ml/)
+train: images/train
+val: images/val
+# test: images/test       # bộ test ảnh Huế đóng băng – chỉ dùng để đánh giá cuối
+
+nc: 10
+names:
+  0: pet
+  1: can
+  2: glass
+  3: carton
+  4: paper
+  5: hdpe
+  6: metal
+  7: ewaste
+  8: tetra
+  9: battery

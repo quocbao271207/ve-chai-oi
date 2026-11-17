@@ -1,0 +1,52 @@
+{
+  "imgsz": 416,
+  "names": [
+    "plastic",
+    "can",
+    "metal",
+    "paper",
+    "glass",
+    "ewaste"
+  ],
+  "conf": 0.15,
+  "iou": 0.5,
+  "version": "2026-11-13-vechai6",
+  "material": {
+    "plastic": "pet",
+    "can": "can",
+    "metal": "metal",
+    "paper": "carton",
+    "glass": "glass",
+    "ewaste": "ewaste"
+  },
+  "metrics": {
+    "mAP50": 0.528,
+    "mAP50_95": 0.3451,
+    "precision": 0.5935,
+    "recall": 0.4734,
+    "epochs": 13
+  },
+  "counting_conf0.15": {
+    "real_1-4": {
+      "images": 1477,
+      "avg_objects": 1.2,
+      "MAE": 0.5,
+      "within_10pct": 89.6,
+      "pred_over_gt": 1.136
+    },
+    "real_5+": {
+      "images": 98,
+      "avg_objects": 9.3,
+      "MAE": 5.72,
+      "within_10pct": 21.4,
+      "pred_over_gt": 0.625
+    },
+    "pile": {
+      "images": 300,
+      "avg_objects": 13.0,
+      "MAE": 3.09,
+      "within_10pct": 36.3,
+      "pred_over_gt": 0.96
+    }
+  }
+}

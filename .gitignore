@@ -1,0 +1,24 @@
+node_modules
+dist
+.env
+.tmp
+.npm-cache
+*.log
+
+# ML: dữ liệu và trọng số lớn — tải lại bằng ml/scripts/* (xem ml/README.md)
+ml/datasets/
+ml/colab/*.zip
+ml/runs/vechai/
+ml/runs/detect/
+ml/scripts/val/
+ml/scripts/val-2/
+ml/yolo11n.pt
+*.pt
+runs/
+__pycache__/
+*.pyc
+
+# Local tooling
+.claude/settings.local.json
+.vercel
+.netlify

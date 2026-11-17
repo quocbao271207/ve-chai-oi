@@ -1,0 +1,13 @@
+# Ultralytics dataset config – vechai-yolo bản 2: 6 NHÓM GIÁ (make_groups.py) + ảnh đống ghép (make_piles.py)
+path: datasets/yolo6
+train: images/train
+val: images/val
+
+nc: 6
+names:
+  0: plastic   # chai/can nhựa (PET + HDPE)
+  1: can       # lon nhôm
+  2: metal     # sắt, nồi chảo, kim loại vụn
+  3: paper     # giấy + carton
+  4: glass     # chai lọ thuỷ tinh
+  5: ewaste    # đồ điện tử

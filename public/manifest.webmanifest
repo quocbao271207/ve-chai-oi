@@ -1,0 +1,13 @@
+{
+  "name": "Ve Chai Ơi!",
+  "short_name": "Ve Chai Ơi",
+  "description": "Chụp ảnh định giá ve chai, kết nối hộ gia đình với người thu gom.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EC",
+  "theme_color": "#0E6B47",
+  "lang": "vi",
+  "icons": [
+    { "src": "/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
