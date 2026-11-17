@@ -113,7 +113,55 @@ export function planRoute({ start, posts, buyers, vehicle, budgetMin }: PlanInpu
     };
     if (!best || plan.gain > best.gain || (plan.gain === best.gain && plan.durationMin < best.durationMin)) best = plan;
   }
+  // Heuristic chèn tham lam đôi khi thua cách đi "nhà gần nhất" (~1–2% kịch bản trong benchmark):
+  // lấy phương án tốt hơn để không bao giờ kém cách người thu gom vẫn đi.
+  const base = baselineRoute({ start, posts, buyers, vehicle, budgetMin });
+  if (base && (!best || base.gain > best.gain)) best = base;
   return best;
+}
+
+/**
+ * Mốc so sánh — cách người thu gom thường đi khi chưa có app: tới nhà GẦN NHẤT tiếp theo (không biết
+ * nhà nào nhiều tiền hơn), dừng khi hết giờ hoặc đầy xe, rồi bán ở vựa gần điểm cuối nhất.
+ * Cùng ràng buộc thời gian/tải trọng với planRoute để so sánh công bằng.
+ */
+export function baselineRoute({ start, posts, buyers, vehicle, budgetMin }: PlanInput): Plan | null {
+  const v = VEHICLES[vehicle];
+  const mPerMin = (v.kmh * 1000) / 60;
+  if (!buyers.length) return null;
+  const nearestBuyer = (p: LatLng) => buyers.reduce((b, x) => (streetDistance(p, x.pos) < streetDistance(p, b.pos) ? x : b));
+  const left = new Set(posts.filter((p) => p.kg <= v.capKg));
+  const order: Post[] = [];
+  let cur = start,
+    dist = 0,
+    kgSum = 0;
+  while (left.size) {
+    let next: Post | null = null;
+    for (const p of left) if (!next || streetDistance(cur, p.exact) < streetDistance(cur, next.exact)) next = p;
+    if (!next) break;
+    left.delete(next);
+    if (kgSum + next.kg > v.capKg) continue; // xe đầy với nhà này → bỏ qua, thử nhà gần kế tiếp
+    const leg = streetDistance(cur, next.exact);
+    const finish = streetDistance(next.exact, nearestBuyer(next.exact).pos);
+    const t = (dist + leg + finish) / mPerMin + (order.length + 1) * STOP_MIN;
+    if (t > budgetMin) break; // hết giờ
+    order.push(next);
+    dist += leg;
+    kgSum += next.kg;
+    cur = next.exact;
+  }
+  if (!order.length) return null;
+  const end = nearestBuyer(cur);
+  const distanceM = dist + streetDistance(cur, end.pos);
+  return {
+    order,
+    end,
+    distanceM,
+    durationMin: distanceM / mPerMin + order.length * STOP_MIN,
+    gain: order.reduce((a, p) => a + collectorGain(p), 0),
+    kg: kgSum,
+    skipped: posts.length - order.length,
+  };
 }
 
 /** Lấy hình dạng tuyến đi thật theo đường phố (OSRM trên OpenStreetMap). Lỗi → null, UI vẽ đường thẳng. */

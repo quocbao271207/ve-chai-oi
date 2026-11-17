@@ -24,7 +24,7 @@ We didn't want another "sort your trash" app. We wanted to make the existing hum
 
 **For collectors:**
 - **Hotspot map** of posts by estimated value, with ⚠️ pins on posts that have hazards.
-- **Optimal route.** A capacity-constrained Orienteering solver chooses *which* posts and *what order* to maximise income within a time budget and the vehicle's load (walking 15 kg, bicycle 40 kg, cargo tricycle 150 kg), ending at the best-paying yard. Routes follow real streets from OSRM/OpenStreetMap.
+- **Optimal route.** A capacity-constrained Orienteering solver chooses *which* posts and *what order* to maximise income within a time budget and the vehicle's load (walking 15 kg, bicycle 40 kg, cargo tricycle 150 kg), ending at the best-paying yard. Routes follow real streets from OSRM/OpenStreetMap. **Benchmarked at +62.6% income vs. "nearest house first"** over 550 random scenarios, and the app shows the gain for each route.
 - **Voice read-out** for the next stop, including the safety warning.
 
 **For cities and packaging brands:**
@@ -35,7 +35,7 @@ We didn't want another "sort your trash" app. We wanted to make the existing hum
 ## Impact on the waste problem
 
 - **Diverts recyclables from landfill.** Huế produces 10–12 tonnes of plastic and plastic-bag waste per day. Showing people the price of their pile turns "trash" into something worth keeping.
-- **Raises waste-picker income.** Route optimisation and donated piles put more value into each trip. Our pilot model averages around 8 kg of recyclables per household per month. Our scale-up projection (shown in-app with all assumptions) for 10,000 households is about **1,000 tonnes recycled, about 1,700 t CO₂e avoided, and about ₫6.7 billion (≈ US$260k) to collectors per year**.
+- **Raises waste-picker income, by a measured amount.** With the same time and the same load, our route planner earns **+62.6%** more than the nearest-house-first strategy collectors use today (walking +72.8%, bicycle +72.4%, cargo trike +52.1%; 550 random scenarios on Huế data; reproducible with `npm run bench:route`). Our pilot model averages around 8 kg of recyclables per household per month. Our scale-up projection (shown in-app with all assumptions) for 10,000 households is about **1,000 tonnes recycled, about 1,700 t CO₂e avoided, and about ₫6.7 billion (≈ US$260k) to collectors per year**.
 - **Protects the people doing the work.** Hazard warnings reach the collector *before* they touch the bag. That's a risk no recycling app we found addresses.
 - **Fixes the hardest sorting category.** Batteries and other household hazardous waste are filtered out of pickups and sent to take-back points.
 
@@ -46,10 +46,13 @@ We didn't want another "sort your trash" app. We wanted to make the existing hum
 - **On-device AI:** we surveyed public datasets (TACO, Drinking Waste, Roboflow, pLitterStreet) and converted **10,323 images** to YOLO format. We built 3,300 synthetic "pile" images from object cut-outs and trained **YOLO11n**, then exported it to ONNX (10 MB). It runs in the browser with **onnxruntime-web (WASM)** in about 0.2–0.3 s, so the app still works offline or without an API key.
 - **Routing:** greedy insertion by marginal income per minute, then 2-opt, tried against every partner yard as the end point.
 - **Trust:** QR handover, approximate public locations and aHash duplicate-photo detection.
+- **Offline-first:** a service worker pre-caches the app, the ONNX model and the WASM runtime. We verified that the production build loads and runs detection with the server switched off.
+- **Engineering:** 32 unit tests (route time and capacity limits, pricing, points, hazard parsing, privacy radius, duplicate detection), a reproducible benchmark, and GitHub Actions CI.
 
 ## Feasibility & deployability
 
-- It runs today as a static PWA (no server needed) with on-device AI. Add one API key and a tiny Express server to get Claude-quality detection.
+- It runs today as a static PWA (no server needed) with on-device AI, and **keeps working without signal**, which matters for collectors on prepaid data.
+- Judges and new users get a **▶ guided 2-minute demo** across all three roles. Add one API key and a tiny Express server to get Claude-quality detection.
 - It plugs into an existing network: Huế's collector co-ops, partner scrap yards, and EPR-obligated brands who need verified data and can fund rewards.
 - Cost: one Claude call per photo (we use low effort and a compact schema). On-device inference is free.
 - Switching cities means editing `src/lib/region.ts` and the price board.

@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { Celebration } from "./components/Celebration";
 import { IntroPanel } from "./components/IntroPanel";
+import { TourAutoAdvance, TourFloating, TourPanel, TourStartButton, useTour } from "./components/Tour";
 import { LangSwitch } from "./components/LangSwitch";
 import { TabBar, Toasts } from "./components/Shell";
 import { cx } from "./components/ui";
@@ -98,6 +99,7 @@ function ImpactLink() {
 }
 
 function SidePanel() {
+  const touring = useTour((s) => s.step !== null);
   const reset = useApp((s) => s.resetDemo);
   const toast = useApp((s) => s.toast);
   const t = useT();
@@ -115,7 +117,8 @@ function SidePanel() {
         {t("Chụp một tấm ảnh, biết ngay đống ve chai")} <span className="text-sun-300">{t("đáng giá bao nhiêu")}</span>
         {t(", rồi đưa nó tới đúng người cần.")}
       </p>
-      <IntroPanel />
+      {touring ? <TourPanel /> : <IntroPanel />}
+      {!touring && <TourStartButton dark className="mt-4 w-full" />}
       <div className="mt-7 text-[12px] font-semibold uppercase tracking-wider text-white/60 mb-2">{t("Xem demo dưới vai trò")}</div>
       <RoleSwitch />
       <ImpactLink />
@@ -182,6 +185,8 @@ function Frame() {
           </Routes>
         </Suspense>
         {onboarded && <TabBar />}
+        <TourFloating />
+        <TourAutoAdvance />
         <Celebration />
         <Toasts />
       </div>

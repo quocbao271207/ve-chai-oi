@@ -8,6 +8,7 @@ import { Button, MaterialIcon, cx } from "../components/ui";
 import { useApp } from "../lib/store";
 import type { Role } from "../lib/types";
 import { useT } from "../i18n";
+import { TourStartButton } from "../components/Tour";
 
 /** Dịch chuỗi nằm trong JSX khai báo ở cấp module (SLIDES.art). */
 function Tx({ s }: { s: string }) {
@@ -132,6 +133,10 @@ export default function Onboarding() {
                   </div>
                   <ChevronRight className="text-ink-3" />
                 </button>
+              </div>
+              <div className="mt-6 text-center">
+                <div className="text-[12px] text-ink-3 mb-2">{t("Lần đầu xem? Đi một vòng qua cả ba vai trò:")}</div>
+                <TourStartButton className="w-full" />
               </div>
             </motion.div>
           )}

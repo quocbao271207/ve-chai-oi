@@ -8,6 +8,7 @@ import { levelOf } from "../../lib/gamification";
 import { useApp, useStats } from "../../lib/store";
 import { kg, num, timeAgo, vnd } from "../../lib/format";
 import { useT } from "../../i18n";
+import { useTour } from "../../components/Tour";
 
 const TX_ICON = { pickup: "🚲", dropoff: "🏪", post: "📝", bonus: "🎉", reward: "🎁" } as const;
 
@@ -135,6 +136,14 @@ export default function Me() {
           >
             <span className="text-[20px]">🏢</span>
             <div className="flex-1 text-[13.5px] font-semibold">{t("Xem bảng điều khiển đối tác (EPR)")}</div>
+            <ChevronRight size={18} className="text-ink-3" />
+          </button>
+          <button onClick={() => {
+              useTour.getState().set(0);
+              nav("/u");
+            }} className="w-full flex items-center gap-3 p-3.5 text-left">
+            <span className="text-[20px]">▶️</span>
+            <div className="flex-1 text-[13.5px] font-semibold">{t("Demo có hướng dẫn · 2 phút")}</div>
             <ChevronRight size={18} className="text-ink-3" />
           </button>
           <button onClick={() => nav("/impact")} className="w-full flex items-center gap-3 p-3.5 text-left">

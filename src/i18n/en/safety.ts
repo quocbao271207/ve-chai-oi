@@ -31,6 +31,11 @@ export const EN_SAFETY: Record<string, string> = {
   "Lá chắn an toàn: đánh dấu kính vỡ, kim tiêm, pin phồng trước khi giao": "Safety Shield: flag broken glass, needles and swollen batteries before handover",
   "Ghim ⚠️ báo trước điểm có kính vỡ, kim tiêm, pin phồng": "⚠️ pins warn ahead about broken glass, needles and swollen batteries",
 
+  // Route benchmark
+  "+{p}% thu nhập": "+{p}% income",
+  "so với đi nhà gần nhất trước ({v}) — cùng thời gian, cùng sức chở.": "vs. visiting the nearest house first ({v}), with the same time and the same load.",
+  "{n} điểm có cảnh báo an toàn — nhớ mang găng tay.": "{n} stop(s) have safety warnings. Bring gloves.",
+
   // Impact
   "Xem tác động (Impact)": "See the impact",
   "Tác động": "Impact",

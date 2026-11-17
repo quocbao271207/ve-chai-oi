@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-11-17T17:18:46.757Z",
+  "seed": 20261118,
+  "overall": {
+    "scenarios": 550,
+    "totalUplift": 0.6257650270465323,
+    "medianUplift": 0.6798245614035088,
+    "winOrTie": 1,
+    "strictlyBetter": 0.9381818181818182,
+    "kgPerKmOpt": 3.6033178412625184,
+    "kgPerKmBase": 3.372381862301172,
+    "p95ms": 12.34680000000003
+  },
+  "byVehicle": {
+    "walk": {
+      "scenarios": 159,
+      "totalUplift": 0.7283708793426136,
+      "medianUplift": 0.6892828635046002,
+      "winOrTie": 1,
+      "strictlyBetter": 0.8427672955974843,
+      "kgPerKmOpt": 2.5745592966081046,
+      "kgPerKmBase": 2.448269979373233,
+      "p95ms": 0.735300000000052
+    },
+    "bike": {
+      "scenarios": 197,
+      "totalUplift": 0.7244315835054782,
+      "medianUplift": 0.7974459313654443,
+      "winOrTie": 1,
+      "strictlyBetter": 0.9796954314720813,
+      "kgPerKmOpt": 3.401403800193629,
+      "kgPerKmBase": 3.1933784580210944,
+      "p95ms": 5.098299999999881
+    },
+    "cart": {
+      "scenarios": 194,
+      "totalUplift": 0.5211350553555876,
+      "medianUplift": 0.5860276542702203,
+      "winOrTie": 1,
+      "strictlyBetter": 0.9742268041237113,
+      "kgPerKmOpt": 4.814046676740257,
+      "kgPerKmBase": 4.303765970280486,
+      "p95ms": 17.22999999999979
+    }
+  }
+}

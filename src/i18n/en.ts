@@ -7,6 +7,7 @@ import { EN_FEATURES } from "./en/features";
 import { EN_ML } from "./en/ml";
 import { EN_INTRO } from "./en/intro";
 import { EN_SAFETY } from "./en/safety";
+import { EN_TOUR } from "./en/tour";
 
 /** Từ điển tiếng Anh, khoá = chuỗi tiếng Việt gốc. Tách file theo khu vực để dễ làm song song. */
 export const EN: Record<string, string> = {
@@ -19,4 +20,5 @@ export const EN: Record<string, string> = {
   ...EN_ML,
   ...EN_INTRO,
   ...EN_SAFETY,
+  ...EN_TOUR,
 };

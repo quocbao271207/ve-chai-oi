@@ -9,7 +9,7 @@ import { FitTo, VcMap, buyerPin, mePin, stopPin } from "../../components/VcMap";
 import type { LatLng } from "../../lib/geo";
 import { BUYERS, ME_COLLECTOR } from "../../lib/seed";
 import { useApp } from "../../lib/store";
-import { VEHICLES, collectorGain, fetchGeometry, planRoute } from "../../lib/routing";
+import { VEHICLES, baselineRoute, collectorGain, fetchGeometry, planRoute } from "../../lib/routing";
 import { kg, km, minutes, vnd } from "../../lib/format";
 import type { Vehicle } from "../../lib/types";
 import { Toggle } from "../user/Me";
@@ -39,6 +39,11 @@ export default function RoutePlanner() {
     () => planRoute({ start: COLLECTOR_START, posts: candidates, buyers: BUYERS.filter((b) => b.partner && b.accepts.length >= 6), vehicle, budgetMin: budget }),
     [candidates, vehicle, budget],
   );
+  const baseline = useMemo(
+    () => baselineRoute({ start: COLLECTOR_START, posts: candidates, buyers: BUYERS.filter((b) => b.partner && b.accepts.length >= 6), vehicle, budgetMin: budget }),
+    [candidates, vehicle, budget],
+  );
+  const hazardStops = plan?.order.filter((p) => p.hazards?.length).length ?? 0;
   const pts: LatLng[] = plan ? [COLLECTOR_START, ...plan.order.map((p) => p.exact), plan.end.pos] : [];
   const key = pts.map((p) => p.join()).join("|") + vehicle;
 
@@ -140,7 +145,14 @@ export default function RoutePlanner() {
                 </div>
               ))}
             </div>
+            {baseline && baseline.gain < plan.gain && (
+              <div className="mt-2.5 rounded-2xl bg-sun-500 text-ink px-3 py-2 text-[12px]">
+                <b>{t("+{p}% thu nhập", { p: Math.round((plan.gain / Math.max(1, baseline.gain) - 1) * 100) })}</b>{" "}
+                {t("so với đi nhà gần nhất trước ({v}) — cùng thời gian, cùng sức chở.", { v: vnd(baseline.gain) })}
+              </div>
+            )}
             {plan.skipped > 0 && <div className="text-[11.5px] text-white/70 mt-2">{t("Bỏ qua {n} điểm xa/ít giá trị để kịp giờ.", { n: plan.skipped })}</div>}
+            {hazardStops > 0 && <div className="text-[11.5px] text-sun-300 mt-1">⚠️ {t("{n} điểm có cảnh báo an toàn — nhớ mang găng tay.", { n: hazardStops })}</div>}
           </motion.div>
 
           <div className="px-4 mt-4">

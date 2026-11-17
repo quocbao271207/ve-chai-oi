@@ -11,7 +11,10 @@
     "build": "vite build",
     "start": "tsx server/index.ts --prod",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "i18n:check": "node scripts/i18n-check.mjs"
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "bench:route": "tsx scripts/bench-route.ts",
+    "check": "npm run typecheck && npm run i18n:check && npm test && npm run build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.7.0",

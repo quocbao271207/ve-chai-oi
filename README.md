@@ -23,13 +23,24 @@
 | 📸 **Snap & price** | Photograph a pile and the AI draws a box around each item, counts it per material (10 classes) and adds a price tag per material. You get the total value, weight and CO₂ avoided. Users can correct counts. |
 | 🛡️ **Safety Shield** *(new)* | The AI flags **broken glass, sharp metal, needles, gas canisters, swollen batteries and chemicals** in the photo. The household confirms them and gets prep instructions ("wrap shards in newspaper, write BROKEN GLASS"). Collectors see ⚠️ pins on the map and hear the warning read aloud before they arrive. |
 | 🚚 **Post or drop off** | Donate or sell to a nearby collector (the public map only shows a ~150 m circle; the exact address unlocks after a collector claims the post). You can also drop off at a partner yard yourself and compare yard prices. |
-| 🗺️ **Collector route planner** | Solves a **capacity-constrained Orienteering Problem**: it picks *which* posts to visit and *in what order* to maximise income within a time budget and vehicle load, ending at the best-paying yard. Uses greedy insertion plus 2-opt, with real street geometry from OSRM/OpenStreetMap. |
+| 🗺️ **Collector route planner** | Solves a **capacity-constrained Orienteering Problem**: it picks *which* posts to visit and *in what order* to maximise income within a time budget and vehicle load, ending at the best-paying yard. Uses greedy insertion plus 2-opt, with real street geometry from OSRM/OpenStreetMap. **Benchmark: +62.6% income vs. "nearest house first"** across 550 random scenarios, never worse than that baseline, and runs in under 20 ms (p95). See below. |
 | 🌍 **Impact dashboard** *(new)* | Shows tonnes recycled, CO₂ avoided, collector income and safety warnings sent. A scale-up slider projects city-wide impact from pilot rates, with every assumption shown. |
 | 🏢 **EPR partner dashboard** | Verified, QR-confirmed recycling data for packaging producers who must meet Vietnam's mandatory recycling rates (Decree 05/2025). Includes CSV export. |
 | 🌱 **Green Seeds** | Points, a growing tree, badges, weekly streaks and reward milestones. Points only count after a collector or yard **scans the handover QR**, and reused photos are caught with perceptual hashing. |
 | 👵 **Built for older collectors** | Voice read-out (Web Speech API), team mode that auto-assigns orders across a collector co-op, and a filter that skips tiny orders. |
 
-Fully bilingual (🇻🇳 / 🇬🇧). Installable as a PWA.
+Fully bilingual (🇻🇳 / 🇬🇧). Installable as a PWA that **works offline** after the first visit: a service worker pre-caches the app, the ONNX model and the WASM runtime. A **▶ Guided demo** walks first-time viewers through all three roles in about 2 minutes.
+
+## Measured, not claimed
+
+| What | Result | How to reproduce |
+|---|---|---|
+| Route optimizer vs. nearest-house-first (what collectors do today) | **+62.6% income** overall (walk +72.8%, bike +72.4%, cargo trike +52.1%); ≥ baseline in 100% of 550 scenarios; p95 runtime 12 ms | `npm run bench:route` → [docs/route-benchmark.json](docs/route-benchmark.json) |
+| Correctness | 32 unit tests: route time/capacity limits, pricing, points, streaks, hazard parsing, location privacy radius, duplicate-photo hashing | `npm test` |
+| Offline | App, sample photos and the on-device model all load and run with the server stopped (verified in a production build) | `npm run build && npx vite preview`, load once, stop the server, reload |
+| On-device detector | 1–4 items: 90% of images counted within ±10%; dense real piles: under-counts (known limitation) | [ml/README.md](ml/README.md) |
+
+CI (GitHub Actions) runs typecheck → translation check → tests → benchmark → build on every push.
 
 ## How it's built
 
@@ -55,6 +66,8 @@ ml/             Dataset survey, YOLO conversion, training and counting-accuracy 
 ```bash
 npm install
 npm run dev            # web on :5173, API on :8787
+npm run check          # typecheck + translations + tests + build
+npm run bench:route    # route optimizer benchmark
 ```
 
 - Real AI detection: copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Without a key, the app still works with on-device AI, sample photos and manual entry.
@@ -62,6 +75,8 @@ npm run dev            # web on :5173, API on :8787
 - Static hosting (Vercel/Netlify): `vercel.json` and `netlify.toml` are included. The app detects that there is no API and uses on-device AI.
 
 ## 3-minute demo path
+
+Easiest: press **▶ Guided demo · 2 min** (left panel on desktop; role picker or *Me* tab on mobile). Manual path:
 
 1. **Household** → camera → pick a sample photo → the AI boxes and prices each item. With the Claude server, any sample works well. With on-device AI only, use **"Đống máy tính cũ"** (old computers) or take a photo of 1–4 bottles or cans.
 2. On the result screen, scroll to **Safety Shield** → flag *Broken glass* → read the prep advice.
