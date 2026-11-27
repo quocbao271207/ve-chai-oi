@@ -9,7 +9,7 @@ cd ml/scripts
 python make_groups.py
 python force_split.py
 python make_cutouts.py --workers 8
-python make_piles.py --train 6000 --val 300
+python make_piles.py --train 3000 --val 300
 python force_split.py --check
 rm -f ../datasets/yolo6/labels/*.cache
 echo "== XONG build_server"
