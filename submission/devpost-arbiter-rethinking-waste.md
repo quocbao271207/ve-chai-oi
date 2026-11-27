@@ -81,4 +81,4 @@ Recycling in Vietnam is a livelihood. The best "waste tech" makes the people alr
 - A pilot with a Huế collector co-op.
 
 ---
-**Try it:** _deployed URL_ · **Code:** _GitHub URL_ · **Video:** _YouTube URL_
+**Try it:** https://ve-chai-oi.vercel.app · **Code:** https://github.com/quocbao271207/ve-chai-oi · **Video:** _YouTube URL_

@@ -57,7 +57,7 @@ def main() -> None:
     with zipfile.ZipFile(args.out, "w", zipfile.ZIP_STORED) as z:
         z.writestr("data6.yaml", DATA_YAML)
         z.write(args.start, "start.pt")
-        for s in ("common.py", "make_groups.py", "eval_count.py"):
+        for s in ("common.py", "make_groups.py", "eval_count.py", "count_lab.py"):
             z.write(ML_DIR / "scripts" / s, f"scripts/{s}")
         for kind, ext in (("images", ".jpg"), ("labels", ".txt")):
             for split in ("train", "val"):

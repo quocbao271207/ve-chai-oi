@@ -42,6 +42,50 @@ Train trên CPU 13 epoch (máy hết RAM ở epoch 14), học tiếp từ bản 
 
 Lỗi đã biết: `train_yolo.py --resume` không nạp được checkpoint của run khởi tạo từ model 10 lớp. Muốn học tiếp thì train mới với `--model runs/vechai/vechai6/weights/last.pt`.
 
+### Bản 2.1 – tối ưu ĐẾM lúc suy luận (`count_lab.py`, 11/2026)
+
+Chạy model **một lần** ở ngưỡng 0,05, lưu mọi box, rồi quét offline ngưỡng / NMS / chia ô / hiệu chỉnh.
+Tham số được chọn trên nửa A của val và báo trên nửa B (chia cố định theo hash tên ảnh), để không chọn tham số trên chính tập đo.
+Số dưới đây đo trên **chính file ONNX của app** (letterbox vuông 416 như trong trình duyệt), tiêu chí: tổng số vật lệch ≤ max(1, 10%).
+
+| Hậu xử lý (cả val, 1.875 ảnh có nhãn) | 1–4 vật | ≥5 vật | Ảnh đống | **Tất cả** |
+|---|---:|---:|---:|---:|
+| Cũ: conf 0,15, NMS theo lớp | 87,2% | 18,4% | 32,0% | 74,8% |
+| **Mới (đang dùng): NMS không phân lớp IoU 0,45; conf 0,15 → 0,10 nếu thấy ≥3 vật** | **90,0%** | **24,5%** | **55,3%** | **81,1%** |
+
+**Huấn luyện tiếp trên CPU (18/11):** 5 epoch ở 416 px (dao động 81–84%, chững lại), sau đó 10 epoch ở **512 px**. Lý do chuyển: chẩn đoán trên ảnh đống cho thấy vật bị bỏ sót có diện tích trung vị chỉ 0,75% ảnh (vật nhỏ, bị che). mAP50 tăng từ 0,528 lên 0,635.
+Chọn checkpoint và ngưỡng **chỉ trên nửa A** (`count_select.py`), báo trên nửa B (932 ảnh chưa dùng để chọn):
+
+| Model trong app | 1–4 vật | ≥5 vật | Ảnh đống | **Tất cả (nửa B)** |
+|---|---:|---:|---:|---:|
+| vechai6 gốc (416 px, 13 epoch), ngưỡng tối ưu | 91,1% | 12,8% | 55,8% | 82,3% |
+| vechai6 + 5 epoch 416 + 3 epoch 512, conf 0,15 → 0,10 khi ≥8 vật | 94,3% | 27,7% | 53,5% | 85,3% |
+| Các checkpoint 512 px khác (epoch 6–10, +4 epoch không mosaic) | 92,9–94,4% | 23–34% | 54–62% | 84,8–86,8% |
+| + 3 epoch 640 px, conf 0,30 → 0,15 khi ≥3 vật | 93,4% | 27,7% | 60,5% | 85,5% |
+| Các checkpoint 640 px khác (epoch 1–8; mAP50 lên 0,657) | 93,1–94,0% | 23–38% | 50–61% | 84,2–86,1% |
+| **640 px epoch 7 + ngưỡng RIÊNG theo lớp (đang dùng; nửa A 86,4%)** | **94,6%** | **31,9%** | **62,8%** | **87,0%** |
+
+Ngưỡng theo lớp (`count_perclass.py`, coordinate descent trên nửa A): plastic 0,20 · can 0,10 · metal 0,10 · paper 0,30 · glass 0,20 · ewaste 0,20. Thứ tự xử lý: NMS theo lớp (IoU 0,7) → NMS không phân lớp (IoU 0,45) ở conf 0,05 → lọc theo ngưỡng lớp. App (`localDetect.ts`) làm đúng thứ tự này: khớp Python **16/16 ảnh**, khoảng 0,43 s/ảnh.
+
+Ở 640 px, mô hình được chọn có ảnh đống tăng từ 53,5% lên **60,5%**, tổng gần như giữ nguyên. Chọn 640 px vì đống ve chai là kiểu ảnh app gặp nhiều nhất.
+Trong app (onnxruntime-web, 640 px): khoảng 0,55 s/ảnh trên laptop; số đếm khớp bản Python 12/12 ảnh thử.
+Lưu ý: checkpoint khởi đầu cho 640 px (`c512b_e1`) được chọn có tham khảo điểm ảnh đống trên nửa B, nên số trên nửa B của các model 640 px có thể lạc quan nhẹ (trên nửa A nó ngang model 512 px đang dùng lúc đó: 84,4% so với 84,5%).
+**Chưa đạt mục tiêu 90%.** Điểm nghẽn là ảnh đống ghép (vật che nhau tới 65%, chỉ cho lệch ±1 với đống 10–14 vật) và nhãn thiếu ở Open Images/GIZ. Bước tiếp theo nên làm: GPU (Colab) với `yolo11s` ở 640 px, 80 epoch, và gán nhãn ảnh đống thật ở Huế.
+
+Đã thử, **không** giúp (nửa B):
+- Ảnh 640 px với model train ở 416 px: 78,1%.
+- Chia ô 2×2 chồng 25% (kiểu SAHI): 46,4%, vì vật bị cắt ở ranh giới ô bị đếm 2 lần.
+- Hồi quy ridge trên số box ở 7 mức ngưỡng (kiểm định chéo 2 nửa): 78,8%.
+
+Nhóm "≥5 vật thật" rất nhiễu: mảnh kính vụn được gán tới 52–73 nhãn, mỗi tờ giấy rời là một nhãn (app tính giấy theo xấp ~1 kg). Sai số lệch cả hai chiều, nên không có hiệu chỉnh đơn giản nào sửa được.
+
+```bash
+python ml/scripts/count_lab.py dump --weights public/models/vechai-yolo.onnx --mode full --imgsz 416 --tag app_onnx416
+python ml/scripts/count_lab.py sweep ml/runs/countlab/app_onnx416.json
+python ml/scripts/count_calib.py ml/runs/countlab/app_onnx416.json      # thử hiệu chỉnh ridge
+bash ml/scripts/train_count_cpu.sh 15 10                                 # train tiếp trên CPU (rất chậm)
+```
+
 ### Train trên GPU Colab (khuyên dùng: nhanh hơn CPU khoảng 30 lần)
 ```bash
 python ml/scripts/pack_for_colab.py

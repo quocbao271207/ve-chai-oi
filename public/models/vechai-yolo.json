@@ -1,5 +1,5 @@
 {
-  "imgsz": 416,
+  "imgsz": 640,
   "names": [
     "plastic",
     "can",
@@ -9,8 +9,8 @@
     "ewaste"
   ],
   "conf": 0.15,
-  "iou": 0.5,
-  "version": "2026-11-13-vechai6",
+  "iou": 0.45,
+  "version": "2026-11-19-vechai6-c640-e7-perclass",
   "material": {
     "plastic": "pet",
     "can": "can",
@@ -20,11 +20,8 @@
     "ewaste": "ewaste"
   },
   "metrics": {
-    "mAP50": 0.528,
-    "mAP50_95": 0.3451,
-    "precision": 0.5935,
-    "recall": 0.4734,
-    "epochs": 13
+    "mAP50": 0.6488,
+    "note": "val 1943 ảnh; vechai6 + 5 epoch 416 + 14 epoch 512 + 7 epoch 640 (CPU)"
   },
   "counting_conf0.15": {
     "real_1-4": {
@@ -43,10 +40,37 @@
     },
     "pile": {
       "images": 300,
-      "avg_objects": 13.0,
+      "avg_objects": 13,
       "MAE": 3.09,
       "within_10pct": 36.3,
       "pred_over_gt": 0.96
     }
-  }
+  },
+  "agnostic": true,
+  "counting_app": {
+    "note": "count_perclass.py: checkpoint + ngưỡng theo lớp chọn trên nửa A của val (86,4%), báo trên nửa B (932 ảnh chưa dùng để chọn); đúng nếu tổng số vật lệch ≤ max(1, 10%)",
+    "half_B": {
+      "real_1-4": 94.6,
+      "real_5+": 31.9,
+      "pile": 62.8,
+      "ALL": 87
+    },
+    "before_half_B_same_protocol": {
+      "ALL": 82.3,
+      "pile": 55.8
+    },
+    "before_full_val_old_postproc": {
+      "ALL": 74.8,
+      "pile": 32
+    }
+  },
+  "nmsConf": 0.05,
+  "classConf": [
+    0.2,
+    0.1,
+    0.1,
+    0.3,
+    0.2,
+    0.2
+  ]
 }

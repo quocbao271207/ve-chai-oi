@@ -9,6 +9,10 @@
 
 👉 Nên nộp **trước hạn ít nhất 24 giờ**: Devpost hay nghẽn vào phút chót.
 
+## Đã xong
+- ✅ GitHub: https://github.com/quocbao271207/ve-chai-oi (CI xanh)
+- ✅ Demo: https://ve-chai-oi.vercel.app (Vercel tĩnh, đã nối GitHub — mỗi lần push lên `main` sẽ tự deploy lại)
+
 ## Việc bạn cần tự làm (cần tài khoản của bạn)
 
 ### 1. Đưa code lên GitHub

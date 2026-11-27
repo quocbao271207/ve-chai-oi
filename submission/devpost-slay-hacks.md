@@ -46,4 +46,4 @@ A good hack doesn't have to replace people. It can give the people already doing
 An opt-in "teach the AI" loop with real Huế photos, brand recognition for packaging sponsors, and a pilot with a local collector co-op.
 
 ---
-**Try it:** _deployed URL_ · **Code:** _GitHub URL_ · **Video:** _YouTube URL_
+**Try it:** https://ve-chai-oi.vercel.app · **Code:** https://github.com/quocbao271207/ve-chai-oi · **Video:** _YouTube URL_

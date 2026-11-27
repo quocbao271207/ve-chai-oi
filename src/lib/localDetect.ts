@@ -17,6 +17,14 @@ interface ModelMeta {
   material?: Record<string, MaterialId>;
   conf: number;
   iou: number;
+  /** NMS không phân lớp: một vật chỉ được đếm một lần dù model phân vân giữa 2 lớp (vd. lon vs chai). */
+  agnostic?: boolean;
+  /** Ảnh "đông vật" (≥ denseT vật ở ngưỡng thường) → đếm lại ở ngưỡng thấp hơn vì vật nhỏ, bị che. */
+  denseConf?: number;
+  denseT?: number;
+  /** Ngưỡng RIÊNG theo lớp (cùng thứ tự `names`). Có thì: NMS ở nmsConf trước, rồi lọc box theo ngưỡng lớp của nó. */
+  classConf?: number[];
+  nmsConf?: number;
   version?: string;
   metrics?: Record<string, number>;
 }
@@ -105,6 +113,7 @@ export async function detectLocal(dataUrl: string): Promise<{ detections: Detect
   const nc = ch - 4;
   const d = t.data as Float32Array;
 
+  const minConf = meta.classConf ? (meta.nmsConf ?? 0.05) : Math.min(meta.conf, meta.denseConf ?? meta.conf);
   const cand: { cls: number; score: number; box: number[] }[] = [];
   for (let j = 0; j < N; j++) {
     let best = 0,
@@ -116,7 +125,7 @@ export async function detectLocal(dataUrl: string): Promise<{ detections: Detect
         cls = k;
       }
     }
-    if (best < meta.conf) continue;
+    if (best < minConf) continue;
     const cx = d[j],
       cy = d[N + j],
       w = d[2 * N + j],
@@ -124,8 +133,35 @@ export async function detectLocal(dataUrl: string): Promise<{ detections: Detect
     cand.push({ cls, score: best, box: [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2] });
   }
   cand.sort((a, b) => b.score - a.score);
-  const kept: typeof cand = [];
-  for (const b of cand) if (!kept.some((k) => k.cls === b.cls && iou(k.box, b.box) > meta.iou)) kept.push(b);
+  const nmsAt = (conf: number, from: typeof cand = cand) => {
+    const out: typeof cand = [];
+    for (const b of from) {
+      if (b.score < conf) break; // đã sắp xếp giảm dần
+      if (!out.some((k) => (meta.agnostic || k.cls === b.cls) && iou(k.box, b.box) > meta.iou)) out.push(b);
+    }
+    return out;
+  };
+  /** NMS theo lớp, IoU 0.7 — như bước NMS mặc định của ultralytics lúc đo trên Python. */
+  const classNms = (conf: number) => {
+    const out: typeof cand = [];
+    for (const b of cand) {
+      if (b.score < conf) break;
+      if (!out.some((k) => k.cls === b.cls && iou(k.box, b.box) > 0.7)) out.push(b);
+    }
+    return out;
+  };
+  // Tham số trong vechai-yolo.json được chọn bằng ml/scripts/count_select.py (chọn trên nửa A của val,
+  // báo trên nửa B): model 640px + ngưỡng theo lớp đếm đúng ±10% ở 87,0% ảnh, ảnh đống 62,8% (trước: ~75–82%, đống 32–56%).
+  let kept: typeof cand;
+  if (meta.classConf) {
+    // Giống hệt count_perclass.py: NMS không phân lớp ở ngưỡng thấp, SAU ĐÓ mới lọc theo ngưỡng của từng lớp.
+    const cc = meta.classConf;
+    const lo = meta.nmsConf ?? 0.05;
+    kept = nmsAt(lo, classNms(lo)).filter((b) => b.score >= (cc[b.cls] ?? meta.conf));
+  } else {
+    kept = nmsAt(meta.conf);
+    if (meta.denseConf !== undefined && meta.denseT !== undefined && kept.length >= meta.denseT) kept = nmsAt(meta.denseConf);
+  }
 
   // Đổi về toạ độ chuẩn hoá theo ảnh gốc.
   const norm = (b: number[]): [number, number, number, number] => {

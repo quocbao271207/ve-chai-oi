@@ -6,7 +6,9 @@
 
 > 🇻🇳 Vietnamese version: [README.vi.md](README.vi.md)
 
-**Live demo:** _add your deployed URL here_ · **Video:** _add your video link here_
+**Live demo:** https://ve-chai-oi.vercel.app (on-device AI, works offline, press **▶ Guided demo**) · **Video:** _add your video link here_
+
+> The public demo runs **without a server**, so detection uses our on-device YOLO model. For best results, use the sample **"Old computers" (Đống máy tính cũ)** or photograph 1–4 bottles or cans. Dense piles need the Claude server (see *Run it*).
 
 ---
 

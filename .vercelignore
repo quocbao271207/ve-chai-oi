@@ -1,0 +1,12 @@
+# Chỉ cần mã nguồn web để build — bỏ dữ liệu ML nặng và file tạm
+ml/
+runs/
+.tmp/
+.npm-cache/
+dist/
+node_modules/
+docs/
+submission/
+tests/
+*.pt
+*.log

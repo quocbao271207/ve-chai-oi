@@ -22,3 +22,13 @@ __pycache__/
 .claude/settings.local.json
 .vercel
 .netlify
+
+.vercel
+.env*
+!.env.example
+
+# Kết quả đo đếm (dump dự đoán rất nặng) — chỉ giữ tham số đã chọn
+ml/runs/countlab/*
+!ml/runs/countlab/selected.json
+ml/runs/*.log
+ml/runs/vechai/
