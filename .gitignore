@@ -37,3 +37,7 @@ ml/runs/gpu_inbox/
 # Media tạm / video lớn (tải lên YouTube, không để trong git)
 submission/media/_work/
 submission/media/*.mp4
+submission/media/_work2/
+submission/media/rec/
+submission/media/reality/*
+!submission/media/reality/CREDITS.json
