@@ -10,7 +10,7 @@
   ],
   "conf": 0.15,
   "iou": 0.45,
-  "version": "2026-11-19-vechai6-c640-e7-perclass",
+  "version": "2026-11-28-yolo11s-640-a100-perclass",
   "material": {
     "plastic": "pet",
     "can": "can",
@@ -20,42 +20,28 @@
     "ewaste": "ewaste"
   },
   "metrics": {
-    "mAP50": 0.6488,
-    "note": "val 1943 ảnh; vechai6 + 5 epoch 416 + 14 epoch 512 + 7 epoch 640 (CPU)"
-  },
-  "counting_conf0.15": {
-    "real_1-4": {
-      "images": 1477,
-      "avg_objects": 1.2,
-      "MAE": 0.5,
-      "within_10pct": 89.6,
-      "pred_over_gt": 1.136
-    },
-    "real_5+": {
-      "images": 98,
-      "avg_objects": 9.3,
-      "MAE": 5.72,
-      "within_10pct": 21.4,
-      "pred_over_gt": 0.625
-    },
-    "pile": {
-      "images": 300,
-      "avg_objects": 13,
-      "MAE": 3.09,
-      "within_10pct": 36.3,
-      "pred_over_gt": 0.96
-    }
+    "mAP50": 0.752,
+    "mAP50-95": 0.588,
+    "note": "YOLO11s 640 px, huấn luyện trên NVIDIA A100 (val 1943 ảnh cố định theo ml/val_manifest.tsv)"
   },
   "agnostic": true,
   "counting_app": {
-    "note": "count_perclass.py: checkpoint + ngưỡng theo lớp chọn trên nửa A của val (86,4%), báo trên nửa B (932 ảnh chưa dùng để chọn); đúng nếu tổng số vật lệch ≤ max(1, 10%)",
+    "note": "count_perclass.py + count_select.py: checkpoint + ngưỡng chọn trên nửa A của val (89,6%), báo trên nửa B (chưa dùng để chọn); đúng nếu tổng số vật lệch ≤ max(1, 10%)",
     "half_B": {
-      "real_1-4": 94.6,
-      "real_5+": 31.9,
-      "pile": 62.8,
-      "ALL": 87
+      "real_1-4": 96.4,
+      "real_5+": 38.3,
+      "pile": 74.4,
+      "ALL": 90.5
+    },
+    "half_B_excluding_possible_leaks": {
+      "ALL": 90.1
     },
     "before_half_B_same_protocol": {
+      "ALL": 87.0,
+      "pile": 62.8,
+      "model": "YOLO11n 640 CPU"
+    },
+    "before_v1": {
       "ALL": 82.3,
       "pile": 55.8
     },
@@ -67,10 +53,10 @@
   "nmsConf": 0.05,
   "classConf": [
     0.2,
-    0.1,
-    0.1,
-    0.3,
+    0.25,
     0.2,
-    0.2
+    0.3,
+    0.25,
+    0.25
   ]
 }

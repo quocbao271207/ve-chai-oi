@@ -63,14 +63,20 @@ Chọn checkpoint và ngưỡng **chỉ trên nửa A** (`count_select.py`), bá
 | Các checkpoint 512 px khác (epoch 6–10, +4 epoch không mosaic) | 92,9–94,4% | 23–34% | 54–62% | 84,8–86,8% |
 | + 3 epoch 640 px, conf 0,30 → 0,15 khi ≥3 vật | 93,4% | 27,7% | 60,5% | 85,5% |
 | Các checkpoint 640 px khác (epoch 1–8; mAP50 lên 0,657) | 93,1–94,0% | 23–38% | 50–61% | 84,2–86,1% |
-| **640 px epoch 7 + ngưỡng RIÊNG theo lớp (đang dùng; nửa A 86,4%)** | **94,6%** | **31,9%** | **62,8%** | **87,0%** |
+| 640 px epoch 7 + ngưỡng RIÊNG theo lớp (YOLO11n, CPU; nửa A 86,4%) | 94,6% | 31,9% | 62,8% | 87,0% |
+| YOLO11s 640 px (A100) cuối cùng, ngưỡng theo lớp (nửa A 89,5%) | 96,8% | 42,6% | 76,0% | 91,2% |
+| YOLO11s 640 px (A100) cuối cùng, conf 0,30 → 0,15 khi ≥4 vật (nửa A 88,0%) | 95,6% | 36,2% | 71,3% | 89,3% |
+| YOLO11s 640 px (A100) checkpoint giữa, conf 0,30 → 0,20 khi ≥5 vật (nửa A 89,1%) | 96,4% | 44,7% | 76,7% | 91,1% |
+| **YOLO11s 640 px (A100) checkpoint giữa + ngưỡng theo lớp (đang dùng; nửa A cao nhất 89,6%)** | **96,4%** | **38,3%** | **74,4%** | **90,5%** |
 
-Ngưỡng theo lớp (`count_perclass.py`, coordinate descent trên nửa A): plastic 0,20 · can 0,10 · metal 0,10 · paper 0,30 · glass 0,20 · ewaste 0,20. Thứ tự xử lý: NMS theo lớp (IoU 0,7) → NMS không phân lớp (IoU 0,45) ở conf 0,05 → lọc theo ngưỡng lớp. App (`localDetect.ts`) làm đúng thứ tự này: khớp Python **16/16 ảnh**, khoảng 0,43 s/ảnh.
+**Đạt mục tiêu 90% trên nửa B** (chọn hoàn toàn theo nửa A; bỏ 57 ảnh Drinking Waste có thể trùng train thì còn 90,1%). GPU: `build_server.sh` dựng lại dữ liệu trên máy chủ, `force_split.py` ép đúng 1.943 ảnh val theo `val_manifest.tsv`, YOLO11s 640 px, batch 32, dừng sớm ở epoch 110.
+
+Ngưỡng theo lớp đang dùng (`count_perclass.py`, coordinate descent trên nửa A): plastic 0,20 · can 0,25 · metal 0,20 · paper 0,30 · glass 0,25 · ewaste 0,25. Thứ tự xử lý: NMS theo lớp (IoU 0,7) → NMS không phân lớp (IoU 0,45) ở conf 0,05 → lọc theo ngưỡng lớp. App (`localDetect.ts`) làm đúng thứ tự này: khớp Python **16/16 ảnh** (YOLO11s), khoảng 1,0 s/ảnh trên laptop (YOLO11n trước đó: 0,43 s).
 
 Ở 640 px, mô hình được chọn có ảnh đống tăng từ 53,5% lên **60,5%**, tổng gần như giữ nguyên. Chọn 640 px vì đống ve chai là kiểu ảnh app gặp nhiều nhất.
 Trong app (onnxruntime-web, 640 px): khoảng 0,55 s/ảnh trên laptop; số đếm khớp bản Python 12/12 ảnh thử.
 Lưu ý: checkpoint khởi đầu cho 640 px (`c512b_e1`) được chọn có tham khảo điểm ảnh đống trên nửa B, nên số trên nửa B của các model 640 px có thể lạc quan nhẹ (trên nửa A nó ngang model 512 px đang dùng lúc đó: 84,4% so với 84,5%).
-**Chưa đạt mục tiêu 90%.** Điểm nghẽn là ảnh đống ghép (vật che nhau tới 65%, chỉ cho lệch ±1 với đống 10–14 vật) và nhãn thiếu ở Open Images/GIZ. Bước tiếp theo nên làm: GPU (Colab) với `yolo11s` ở 640 px, 80 epoch, và gán nhãn ảnh đống thật ở Huế.
+Trước khi có GPU, điểm nghẽn là ảnh đống ghép (vật che nhau tới 65%, chỉ cho lệch ±1 với đống 10–14 vật) và nhãn thiếu ở Open Images/GIZ. Bước tiếp theo: gán nhãn ảnh đống thật ở Huế.
 
 Đã thử, **không** giúp (nửa B):
 - Ảnh 640 px với model train ở 416 px: 78,1%.

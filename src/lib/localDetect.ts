@@ -151,7 +151,7 @@ export async function detectLocal(dataUrl: string): Promise<{ detections: Detect
     return out;
   };
   // Tham số trong vechai-yolo.json được chọn bằng ml/scripts/count_select.py (chọn trên nửa A của val,
-  // báo trên nửa B): model 640px + ngưỡng theo lớp đếm đúng ±10% ở 87,0% ảnh, ảnh đống 62,8% (trước: ~75–82%, đống 32–56%).
+  // báo trên nửa B): YOLO11s 640px (A100) + ngưỡng theo lớp đếm đúng ±10% ở 90,5% ảnh, ảnh đống 74,4% (trước: 87,0% / 62,8% với YOLO11n).
   let kept: typeof cand;
   if (meta.classConf) {
     // Giống hệt count_perclass.py: NMS không phân lớp ở ngưỡng thấp, SAU ĐÓ mới lọc theo ngưỡng của từng lớp.
