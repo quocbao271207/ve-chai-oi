@@ -27,6 +27,8 @@ export default function Me() {
   const txs = useApp((s) => s.txs);
   const posts = useApp((s) => s.posts);
   const simulate = useApp((s) => s.simulate);
+  const bigText = useApp((s) => s.bigText);
+  const setBigText = useApp((s) => s.setBigText);
   const setSimulate = useApp((s) => s.setSimulate);
   const setRole = useApp((s) => s.setRole);
   const reset = useApp((s) => s.resetDemo);
@@ -116,6 +118,19 @@ export default function Me() {
             </div>
             <Toggle on={simulate} onChange={setSimulate} />
           </div>
+          <div className="flex items-center gap-3 p-3.5">
+            <span className="w-5 text-center text-[17px] font-extrabold text-sun-600">A</span>
+            <div className="flex-1">
+              <div className="text-[13.5px] font-semibold">{t("Chữ to, dễ đọc")}</div>
+              <div className="text-[11.5px] text-ink-3">{t("Phóng to toàn bộ giao diện cho mắt kém, đeo kính")}</div>
+            </div>
+            <Toggle on={bigText} onChange={setBigText} />
+          </div>
+          <button onClick={() => nav("/u/fund")} className="w-full flex items-center gap-3 p-3.5 text-left">
+            <span className="text-[20px]">🤲</span>
+            <div className="flex-1 text-[13.5px] font-semibold">{t("Quỹ Tấm lòng cho cô chú ve chai")}</div>
+            <ChevronRight size={18} className="text-ink-3" />
+          </button>
           <button
             onClick={() => {
               setRole("collector");

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Ve Chai Ơi! — pitch deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --g900: #062e1f; --g800: #07432c; --g700: #0e6b47; --g600: #13855a; --g500: #1fa06d; --g100: #dff3e9;
+    --sun: #f5b82e; --sun100: #fdf1d4; --flame: #f06a3f; --flame100: #fce3da;
+    --paper: #f7f4ec; --ink: #17251e; --ink2: #43524a; --ink3: #7a877f; --line: #e3ddcf;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--ink); }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--paper); page-break-after: always; display: flex; }
+  .dark { background: radial-gradient(1400px 800px at 15% 10%, var(--g600) 0%, var(--g800) 50%, var(--g900) 100%); color: #fff; }
+  .pad { padding: 96px 120px; width: 100%; display: flex; flex-direction: column; }
+  .kicker { font-size: 26px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--g600); }
+  .dark .kicker { color: var(--sun); }
+  h1 { font-size: 96px; line-height: 1.02; font-weight: 800; letter-spacing: -0.03em; }
+  h2 { font-size: 68px; line-height: 1.06; font-weight: 800; letter-spacing: -0.025em; margin-top: 18px; max-width: 1500px; }
+  .lead { font-size: 34px; line-height: 1.4; color: var(--ink2); margin-top: 28px; max-width: 1350px; }
+  .dark .lead { color: rgba(255,255,255,.82); }
+  .hl { color: var(--sun); }
+  .hlg { color: var(--g600); }
+  .row { display: flex; gap: 40px; }
+  .card { background: #fff; border-radius: 36px; padding: 38px 40px; box-shadow: 0 2px 0 var(--line), 0 18px 40px -24px rgba(23,37,30,.35); }
+  .dark .card { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
+  .big { font-size: 92px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .cap { font-size: 26px; color: var(--ink2); margin-top: 12px; line-height: 1.35; }
+  .dark .cap { color: rgba(255,255,255,.75); }
+  .src { position: absolute; left: 120px; bottom: 44px; font-size: 18px; color: var(--ink3); }
+  .dark .src { color: rgba(255,255,255,.5); }
+  .phone { width: 422px; height: 885px; border-radius: 58px; background-repeat: no-repeat; background-size: 1920px 1080px; flex-shrink: 0; box-shadow: 0 40px 80px -30px rgba(0,0,0,.55); }
+  ul.pts { list-style: none; margin-top: 34px; display: flex; flex-direction: column; gap: 24px; }
+  ul.pts li { font-size: 32px; line-height: 1.35; padding-left: 52px; position: relative; color: var(--ink2); }
+  .dark ul.pts li { color: rgba(255,255,255,.88); }
+  ul.pts li::before { content: ""; position: absolute; left: 6px; top: 14px; width: 18px; height: 18px; border-radius: 6px; background: var(--g500); }
+  .dark ul.pts li::before { background: var(--sun); }
+  ul.pts b { color: var(--ink); }
+  .dark ul.pts b { color: #fff; }
+  .tag { display: inline-flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; padding: 10px 22px; border-radius: 999px; background: var(--g100); color: var(--g700); }
+  .num { font-variant-numeric: tabular-nums; }
+  table { border-collapse: collapse; font-size: 28px; width: 100%; }
+  td, th { padding: 16px 18px; text-align: left; border-bottom: 2px solid var(--line); }
+  th { font-size: 22px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink3); }
+  .logo { width: 96px; height: 96px; border-radius: 28px; }
+  .footer { position: absolute; right: 120px; bottom: 44px; font-size: 20px; font-weight: 700; color: var(--ink3); }
+  .dark .footer { color: rgba(255,255,255,.45); }
+</style>
+</head>
+<body>
+<script>
+  // Số liệu — cập nhật ở MỘT chỗ.
+  window.M = {
+    countAcc: "87.0%", countAccBase: "82.3%", pileAcc: "62.8%", small: "94.6%",
+    route: "+62.6%", routeWalk: "+72.8%", routeBike: "+72.4%", routeCart: "+52.1%",
+    tests: "32", infer: "0.4 s", tonnes: "1,012", co2: "1,692", vnd: "₫6.7 bn", usd: "≈ US$260k",
+    demo: "ve-chai-oi.vercel.app", repo: "github.com/quocbao271207/ve-chai-oi",
+  };
+</script>
+
+<!-- 1 · Title -->
+<section class="slide dark">
+  <div class="pad" style="justify-content:center">
+    <div class="row" style="align-items:center;gap:28px"><img class="logo" src="../../public/logo.svg" /><div class="kicker" style="font-size:30px">Huế, Vietnam · AI for people &amp; planet</div></div>
+    <h1 style="margin-top:46px;font-size:150px">Ve Chai Ơi!</h1>
+    <p class="lead" style="font-size:44px;max-width:1500px">One photo keeps recyclables out of landfill, <span class="hl">puts money in waste pickers' hands</span>, and warns them about broken glass before they touch the bag.</p>
+    <div class="row" style="margin-top:64px;gap:18px"><span class="tag" style="background:rgba(255,255,255,.12);color:#fff">📸 AI pricing</span><span class="tag" style="background:rgba(255,255,255,.12);color:#fff">🛡️ Safety Shield</span><span class="tag" style="background:rgba(255,255,255,.12);color:#fff">🗺️ +62% income routes</span><span class="tag" style="background:rgba(255,255,255,.12);color:#fff">🤲 Kindness Fund</span></div>
+  </div>
+  <div class="footer" data-m="demo"></div>
+</section>
+
+<!-- 2 · The people -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">The people behind recycling</div>
+    <h2>Vietnam recycles because of <span class="hlg">ve chai</span> collectors, mostly middle-aged women who work without gloves, insurance or information.</h2>
+    <div class="row" style="margin-top:64px">
+      <div class="card" style="flex:1"><div class="big">246</div><div class="cap">waste pickers surveyed in HCMC: skin &amp; lung disease and cuts from sharp objects are common.</div></div>
+      <div class="card" style="flex:1"><div class="big">None</div><div class="cap">of the warnings they get today about what is inside a bag before grabbing it with bare hands.</div></div>
+      <div class="card" style="flex:1"><div class="big" style="color:var(--flame)">Blind</div><div class="cap">routes: cycling all morning calling “ve chai đây!”, not knowing which home has anything.</div></div>
+    </div>
+  </div>
+  <div class="src">Sources: VietnamNet (waste-picker health survey); Báo Văn Hoá, Nhân Dân (Huế tech-enabled collector co-ops, members mostly middle-aged women).</div>
+  <div class="footer">2</div>
+</section>
+
+<!-- 3 · The waste -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">The waste problem</div>
+    <h2>Households throw away scrap that is worth money, because nobody tells them <span class="hlg">what it's worth</span> or <span class="hlg">who will take it</span>.</h2>
+    <div class="row" style="margin-top:64px">
+      <div class="card" style="flex:1"><div class="big">10–12 t</div><div class="cap">of plastic &amp; plastic-bag waste produced in Huế every day.</div></div>
+      <div class="card" style="flex:1"><div class="big">6.3 M</div><div class="cap">visitors to Huế in 2025, so waste keeps rising.</div></div>
+      <div class="card" style="flex:1"><div class="big">#1</div><div class="cap">hardest category to sort: household hazardous waste (batteries, aerosols, chemicals).</div></div>
+    </div>
+  </div>
+  <div class="src">Sources: Tạp chí Công Thương, Báo Lào Cai (Huế plastic waste); SGGP (2025 visitors); Tạp chí Môi trường (sorting study in Huế 2022–2025).</div>
+  <div class="footer">3</div>
+</section>
+
+<!-- 4 · Practical humanitarianism -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="kicker">Our principle</div>
+    <h2>Practical humanitarianism: help the people already doing the work, <span class="hl">with numbers we can measure</span>.</h2>
+    <div class="row" style="margin-top:60px">
+      <div class="card" style="flex:1"><div style="font-size:60px">💵</div><div style="font-size:36px;font-weight:800;margin-top:14px">Income, measured</div><div class="cap">The route planner earns collectors +62.6% vs. their usual way (550 scenarios).</div></div>
+      <div class="card" style="flex:1"><div style="font-size:60px">🛡️</div><div style="font-size:36px;font-weight:800;margin-top:14px">Safety first</div><div class="cap">Hazards flagged before pickup and read aloud. Batteries never go to collectors.</div></div>
+      <div class="card" style="flex:1"><div style="font-size:60px">🤝</div><div style="font-size:36px;font-weight:800;margin-top:14px">Dignity &amp; privacy</div><div class="cap">Fuzzy 150 m map circles, QR consent, large text and voice for older users, works offline.</div></div>
+    </div>
+  </div>
+  <div class="footer">4</div>
+</section>
+
+<!-- 5 · How it works -->
+<section class="slide">
+  <div class="pad" style="flex-direction:row;gap:70px;align-items:center">
+    <div style="flex:1">
+      <div class="kicker">How it works</div>
+      <h2 style="font-size:62px">One app, three sides that all win.</h2>
+      <ul class="pts">
+        <li><b>Households</b> snap a photo, see a price tag on every item, then donate, sell or drop off.</li>
+        <li><b>Collectors</b> see value hotspots and hazards, get an optimal route, and hear the next stop read aloud.</li>
+        <li><b>Brands &amp; city</b> get QR-verified recycling data for EPR and fund the rewards.</li>
+      </ul>
+    </div>
+    <div class="phone" data-shot="04_result"></div>
+    <div class="phone" data-shot="08_collector_map"></div>
+  </div>
+  <div class="footer">5</div>
+</section>
+
+<!-- 6 · AI -->
+<section class="slide">
+  <div class="pad" style="flex-direction:row;gap:70px;align-items:center">
+    <div style="flex:1">
+      <div class="kicker">The AI core</div>
+      <h2 style="font-size:60px">Two AIs, no dead ends. It still works with no signal and no API key.</h2>
+      <ul class="pts">
+        <li><b>Claude vision</b> on the server returns strict JSON: material, count, box, hazards.</li>
+        <li><b>Our own YOLO11 model</b> runs in the browser (ONNX + WASM, about <span data-m="infer"></span>), cached for offline use.</li>
+        <li><b>Measured honestly:</b> <span data-m="countAcc"></span> of images counted within ±10% on held-out data (was <span data-m="countAccBase"></span>). Dense piles are the hardest case, so users can always correct the counts.</li>
+      </ul>
+    </div>
+    <div class="phone" data-shot="04_result"></div>
+  </div>
+  <div class="footer">6</div>
+</section>
+
+<!-- 7 · Safety Shield -->
+<section class="slide">
+  <div class="pad" style="flex-direction:row;gap:70px;align-items:center">
+    <div style="flex:1">
+      <div class="kicker">Safety Shield</div>
+      <h2 style="font-size:62px">The collector knows about the broken glass <span style="color:var(--flame)">before</span> touching the bag.</h2>
+      <ul class="pts">
+        <li>AI flags <b>broken glass, sharp metal, needles, gas cans, swollen batteries, chemicals</b>.</li>
+        <li>Households confirm and get one-line packing advice.</li>
+        <li>Collectors see ⚠️ pins and hear the warning read aloud on the route.</li>
+      </ul>
+    </div>
+    <div class="phone" data-shot="05_safety_shield"></div>
+    <div class="phone" data-shot="09_hazard_pin"></div>
+  </div>
+  <div class="footer">7</div>
+</section>
+
+<!-- 8 · Route -->
+<section class="slide">
+  <div class="pad" style="flex-direction:row;gap:70px;align-items:center">
+    <div style="flex:1">
+      <div class="kicker">Route optimizer</div>
+      <h2 style="font-size:62px"><span class="hlg" data-m="route"></span> income for the same time and the same load.</h2>
+      <p class="lead" style="font-size:30px">Capacity-constrained Orienteering: choose <b>which</b> homes and <b>in what order</b>, end at the best-paying yard. Compared with “nearest house first” over 550 random scenarios in Huế.</p>
+      <table style="margin-top:34px;max-width:900px">
+        <tr><th>Vehicle</th><th>Income gain</th></tr>
+        <tr><td>🚶 Walking (15 kg)</td><td class="num"><b data-m="routeWalk"></b></td></tr>
+        <tr><td>🚲 Bicycle (40 kg)</td><td class="num"><b data-m="routeBike"></b></td></tr>
+        <tr><td>🛺 Cargo tricycle (150 kg)</td><td class="num"><b data-m="routeCart"></b></td></tr>
+      </table>
+    </div>
+    <div class="phone" data-shot="10_route"></div>
+  </div>
+  <div class="footer">8</div>
+</section>
+
+<!-- 9 · Kindness Fund -->
+<section class="slide">
+  <div class="pad" style="flex-direction:row;gap:70px;align-items:center">
+    <div style="flex:1">
+      <div class="kicker">Kindness Fund</div>
+      <h2 style="font-size:62px">Green Seeds become <span style="color:var(--flame)">gloves, raincoats and health check-ups</span>.</h2>
+      <ul class="pts">
+        <li>Households give Seeds; a sponsoring brand converts them into protective gear.</li>
+        <li>Giving never lowers the giver's own rewards: it's kindness, not a cost.</li>
+        <li>Managed by a registered partner (e.g. ward Women's Union), and every handover has a photo and signed receipt.</li>
+      </ul>
+    </div>
+    <div class="phone" data-shot="06_fund"></div>
+  </div>
+  <div class="footer">9</div>
+</section>
+
+<!-- 10 · Impact -->
+<section class="slide dark">
+  <div class="pad">
+    <div class="kicker">Impact, measured, not self-reported</div>
+    <h2>At 10,000 households in Huế, the projection per year is:</h2>
+    <div class="row" style="margin-top:60px">
+      <div class="card" style="flex:1"><div class="big num" data-m="tonnes"></div><div class="cap">tonnes recycled instead of landfilled</div></div>
+      <div class="card" style="flex:1"><div class="big num" data-m="co2"></div><div class="cap">tonnes CO₂e avoided</div></div>
+      <div class="card" style="flex:1"><div class="big num hl" data-m="vnd"></div><div class="cap">to collectors (<span data-m="usd"></span>)</div></div>
+    </div>
+    <p class="lead" style="font-size:28px;margin-top:44px">Every kg counts only after a collector scans the handover QR and a yard weighs it. Reused photos are caught by image hashing. Pilot rates and assumptions are shown in the app.</p>
+  </div>
+  <div class="footer">10</div>
+</section>
+
+<!-- 11 · Feasibility -->
+<section class="slide">
+  <div class="pad">
+    <div class="kicker">Feasible today</div>
+    <h2>Built to deploy on a ₫2-million Android phone with prepaid data.</h2>
+    <div class="row" style="margin-top:56px">
+      <div class="card" style="flex:1"><div style="font-size:34px;font-weight:800">Runs anywhere</div><div class="cap">Installable PWA, works offline, bilingual VI/EN, large text and voice for older collectors.</div></div>
+      <div class="card" style="flex:1"><div style="font-size:34px;font-weight:800">Plugs into what exists</div><div class="cap">Huế's tech-enabled collector co-ops, partner scrap yards, Women's Union, and EPR-obligated brands (Decree 05/2025).</div></div>
+      <div class="card" style="flex:1"><div style="font-size:34px;font-weight:800">Engineering proof</div><div class="cap"><span data-m="tests"></span> unit tests, CI on every push, reproducible route &amp; counting benchmarks, open source.</div></div>
+    </div>
+  </div>
+  <div class="footer">11</div>
+</section>
+
+<!-- 12 · Close -->
+<section class="slide dark">
+  <div class="pad" style="justify-content:center">
+    <div class="kicker">Try it now</div>
+    <h1 style="margin-top:24px">Less waste. More income.<br /><span class="hl">Fewer injuries.</span></h1>
+    <p class="lead" style="font-size:38px;margin-top:40px">Live demo: <b data-m="demo"></b> (press ▶ Guided demo)<br />Code: <b data-m="repo"></b></p>
+    <p class="lead" style="font-size:28px;margin-top:40px">Next: retrain on real Huế piles (opt-in “teach the AI”), a pilot with a Huế collector co-op, and brand-sponsored Kindness Fund rounds.</p>
+  </div>
+</section>
+
+<script>
+  for (const el of document.querySelectorAll("[data-m]")) el.textContent = window.M[el.dataset.m];
+  // Cắt khung điện thoại (≈ x 983, y 98, 422×885) từ ảnh chụp 1920×1080.
+  for (const el of document.querySelectorAll("[data-shot]")) {
+    el.style.backgroundImage = `url(../media/shots/en/${el.dataset.shot}.png)`;
+    el.style.backgroundPosition = "-983px -97px";
+  }
+</script>
+</body>
+</html>

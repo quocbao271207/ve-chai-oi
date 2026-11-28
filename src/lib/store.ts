@@ -66,6 +66,10 @@ interface State {
   photoHashes: { h: string; ts: number }[];
   voiceOn: boolean;
   minKg: number;
+  /** Quỹ Tấm lòng: Hạt đã góp theo từng hạng mục (tách khỏi Hạt tích luỹ — không làm tụt cây). */
+  fund: Record<string, number>;
+  /** Chữ to cho người lớn tuổi. */
+  bigText: boolean;
 
   setRole: (r: Role) => void;
   finishOnboarding: (role: Role, name?: string) => void;
@@ -91,6 +95,8 @@ interface State {
   clearBag: () => void;
   rememberPhoto: (h: string) => void;
   setVoice: (b: boolean) => void;
+  donateToFund: (itemId: string, hat: number) => boolean;
+  setBigText: (b: boolean) => void;
   setMinKg: (n: number) => void;
   assignPosts: (a: { postId: string; collectorId: string }[]) => void;
 }
@@ -266,6 +272,8 @@ export const useApp = create<State>()(
         photoHashes: [],
         voiceOn: true,
         minKg: 0,
+        fund: {},
+        bigText: false,
 
         setRole: (role) => set({ role }),
         finishOnboarding: (role, name) =>
@@ -458,6 +466,15 @@ export const useApp = create<State>()(
         rememberPhoto: (h) =>
           set((s) => ({ photoHashes: [{ h, ts: Date.now() }, ...s.photoHashes.filter((x) => Date.now() - x.ts < 30 * 86400000)].slice(0, 200) })),
         setVoice: (voiceOn) => set({ voiceOn }),
+        setBigText: (bigText) => set({ bigText }),
+        donateToFund: (itemId, hat) => {
+          const s = get();
+          const given = Object.values(s.fund).reduce((a, b) => a + b, 0);
+          const available = statsFrom(s.txs).points - given;
+          if (hat <= 0 || hat > available) return false;
+          set({ fund: { ...s.fund, [itemId]: (s.fund[itemId] ?? 0) + hat } });
+          return true;
+        },
         setMinKg: (minKg) => set({ minKg }),
         assignPosts: (a) =>
           set((s) => {
@@ -478,6 +495,7 @@ export const useApp = create<State>()(
             bag: null,
             photoHashes: [],
             celebration: null,
+            fund: {},
             onboarded: s.onboarded,
             role: s.role,
           })),

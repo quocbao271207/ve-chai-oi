@@ -1,0 +1,51 @@
+1
+00:00:00,200 --> 00:00:12,539
+This is Ve Chai Ơi — “Hey, scrap collector!” One photo keeps recyclables out of landfill, puts money in waste pickers' hands, and warns them about broken glass before they touch the bag.
+
+2
+00:00:13,039 --> 00:00:28,599
+In Vietnam, recycling runs on people. Ve chai collectors, mostly middle-aged women, buy bottles and cans door to door — without gloves, insurance or information.
+
+3
+00:00:29,099 --> 00:00:39,329
+Meanwhile, Huế produces 10–12 tonnes of plastic waste a day, and households throw away scrap that is worth money.
+
+4
+00:00:39,829 --> 00:00:48,789
+Our principle: practical humanitarianism. Help the people already doing the work — and measure it.
+
+5
+00:00:49,289 --> 00:01:02,570
+A household snaps one photo. The AI boxes every item and prices each material — even offline, with our own YOLO model in the browser.
+
+6
+00:01:03,070 --> 00:01:13,829
+Safety Shield: broken glass, needles, gas cans and swollen batteries are flagged, with one line of packing advice.
+
+7
+00:01:14,329 --> 00:01:23,769
+Collectors see where the scrap is — and where the danger is — before they arrive. Warnings are read aloud.
+
+8
+00:01:24,269 --> 00:01:38,989
+The route planner picks which homes and in what order: +62% income vs. “nearest house first” across 550 scenarios.
+
+9
+00:01:39,489 --> 00:01:50,899
+Kindness Fund: Green Seeds become gloves, raincoats and health check-ups for collectors.
+
+10
+00:01:51,399 --> 00:02:01,729
+Brands with recycling quotas get verified data: every kg counts only after a QR handover and a yard weigh slip.
+
+11
+00:02:02,229 --> 00:02:09,849
+At 10,000 households: ~1,000 tonnes recycled a year and ₫6.7 billion to collectors.
+
+12
+00:02:10,349 --> 00:02:20,509
+Measured honestly: within ±10% on 87% of held-out photos — and users can always correct the count.
+
+13
+00:02:21,009 --> 00:02:32,149
+Works offline, on a cheap Android phone, in Vietnamese and English. Less waste. More income. Fewer injuries.

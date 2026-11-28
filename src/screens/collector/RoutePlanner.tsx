@@ -91,7 +91,7 @@ export default function RoutePlanner() {
           <div className="flex gap-1.5 mt-2.5">
             {BUDGETS.map((b) => (
               <button key={b} onClick={() => setBudget(b)} className={cx("flex-1 h-9 rounded-xl text-[12.5px] font-bold transition", budget === b ? "bg-ink text-white" : "bg-paper text-ink-2")}>
-                {b < 60 ? `${b}′` : `${b / 60}h${b % 60 ? "30" : ""}`}
+                {b < 60 ? `${b}′` : `${Math.floor(b / 60)}h${b % 60 ? String(b % 60).padStart(2, "0") : ""}`}
               </button>
             ))}
           </div>

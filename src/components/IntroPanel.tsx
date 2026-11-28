@@ -217,6 +217,16 @@ const INTROS: Intro[] = [
     points: ["Chỉ tính giao dịch đã quét QR", "Sản lượng theo khu, thu nhập người thu gom", "Xuất CSV nhật ký truy xuất"],
     tryIt: "Thử nút Xuất CSV",
   },
+  {
+    path: "/u/fund",
+    role: "user",
+    icon: "🤲",
+    chip: "Quỹ Tấm lòng",
+    title: "Hạt xanh thành đồ bảo hộ cho cô chú",
+    why: "Người nhặt ve chai làm việc với kính vỡ, mưa lũ, không bảo hiểm — mà gần như không ai lo cho họ.",
+    points: ["Góp Hạt → nhãn hàng tài trợ đổi thành găng tay, áo mưa, khám sức khoẻ", "Không làm tụt cây hay mốc quà của người góp", "Nhật ký trao tận tay, có ảnh và chữ ký nhận"],
+    tryIt: "Bấm “Góp Hạt” ở Găng tay chống cắt",
+  },
   // ---------- Tác động ----------
   {
     path: "/impact",

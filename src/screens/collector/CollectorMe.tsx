@@ -21,6 +21,8 @@ export default function CollectorMe() {
   const nav = useNavigate();
   const setRole = useApp((s) => s.setRole);
   const voiceOn = useApp((s) => s.voiceOn);
+  const bigText = useApp((s) => s.bigText);
+  const setBigText = useApp((s) => s.setBigText);
   const setVoice = useApp((s) => s.setVoice);
   const earnings = useApp((s) => s.earnings);
   const t = useT();
@@ -90,6 +92,14 @@ export default function CollectorMe() {
               <div className="text-[11.5px] text-ink-3">{t("Tự đọc địa chỉ và đồ cần lấy khi đang chạy chuyến")}</div>
             </div>
             <Toggle on={voiceOn} onChange={setVoice} />
+          </div>
+          <div className="flex items-center gap-3 p-3.5">
+            <span className="w-5 text-center text-[17px] font-extrabold text-sun-600">A</span>
+            <div className="flex-1">
+              <div className="text-[13.5px] font-semibold">{t("Chữ to, dễ đọc")}</div>
+              <div className="text-[11.5px] text-ink-3">{t("Phóng to toàn bộ giao diện cho mắt kém, đeo kính")}</div>
+            </div>
+            <Toggle on={bigText} onChange={setBigText} />
           </div>
           <button
             onClick={() => {

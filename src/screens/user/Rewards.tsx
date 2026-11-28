@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Check, Lock, Sparkles } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { Plant } from "../../components/Plant";
 import { Screen } from "../../components/Shell";
 import { Button, Pill, Progress, Segmented, Sheet, cx } from "../../components/ui";
@@ -41,6 +42,7 @@ function Ring({ pct, children, color = "#1FA06D", size = 76 }: { pct: number; ch
 
 export default function Rewards() {
   const t = useT();
+  const nav = useNavigate();
   const stats = useStats();
   const vouchers = useApp((s) => s.vouchers);
   const claim = useApp((s) => s.claimMilestone);
@@ -69,9 +71,14 @@ export default function Rewards() {
             <div className="text-[12.5px] text-white/80">
               {t("Cấp {n} · {name}", { n: level.n, name: t(level.name) })}
             </div>
-            <button onClick={() => setHowOpen(true)} className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[12px] font-semibold">
-              <Sparkles size={14} /> {t("Cách kiếm Hạt")}
-            </button>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <button onClick={() => setHowOpen(true)} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-[12px] font-semibold">
+                <Sparkles size={14} /> {t("Cách kiếm Hạt")}
+              </button>
+              <button onClick={() => nav("/u/fund")} className="inline-flex items-center gap-1.5 rounded-full bg-flame-500 px-3 py-1.5 text-[12px] font-bold">
+                🤲 {t("Quỹ Tấm lòng")}
+              </button>
+            </div>
           </div>
           <Plant level={level.n} size={130} />
         </div>

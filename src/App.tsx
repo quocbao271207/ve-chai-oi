@@ -31,6 +31,10 @@ const Earnings = lazy(() => import("./screens/collector/Earnings"));
 const CollectorMe = lazy(() => import("./screens/collector/CollectorMe"));
 const Partner = lazy(() => import("./screens/partner/Partner"));
 const Impact = lazy(() => import("./screens/Impact"));
+const Fund = lazy(() => import("./screens/user/Fund"));
+
+/** Hệ số phóng của chế độ chữ to. */
+const BIG = 1.15;
 
 const ROLE_HOME: Record<Role, string> = { user: "/u", collector: "/c", partner: "/p" };
 
@@ -147,6 +151,7 @@ function Frame() {
   const onboarded = useApp((s) => s.onboarded);
   const role = useApp((s) => s.role);
   const lang = useLang((s) => s.lang);
+  const bigText = useApp((s) => s.bigText);
   useSimulation();
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -159,6 +164,8 @@ function Frame() {
         id="phone"
         className="relative h-dvh w-full overflow-hidden bg-paper lg:h-[min(860px,calc(100dvh-40px))] lg:w-[400px] lg:rounded-[52px] lg:ring-[12px] lg:ring-[#0b1511] lg:shadow-[0_40px_80px_-20px_rgb(0_0_0/0.6)]"
       >
+        {/* Chữ to cho cô chú lớn tuổi: phóng cả giao diện, khung vẫn vừa điện thoại. */}
+        <div className="absolute left-0 top-0" style={bigText ? { zoom: BIG, width: `${100 / BIG}%`, height: `${100 / BIG}%` } : { width: "100%", height: "100%" }}>
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Navigate to={home} replace />} />
@@ -181,6 +188,7 @@ function Frame() {
             <Route path="/c/me" element={<CollectorMe />} />
             <Route path="/p" element={<Partner />} />
             <Route path="/impact" element={<Impact />} />
+            <Route path="/u/fund" element={<Fund />} />
             <Route path="*" element={<Navigate to={home} replace />} />
           </Routes>
         </Suspense>
@@ -189,6 +197,7 @@ function Frame() {
         <TourAutoAdvance />
         <Celebration />
         <Toasts />
+        </div>
       </div>
     </div>
   );

@@ -45,7 +45,7 @@ export function TabBar() {
   const nav = useNavigate();
   const loc = useLocation();
   const hidden =
-    ["/u/scan", "/u/result", "/u/post", "/c/trip", "/onboarding", "/impact"].some((p) => loc.pathname.startsWith(p)) ||
+    ["/u/scan", "/u/result", "/u/post", "/c/trip", "/onboarding", "/impact", "/u/fund"].some((p) => loc.pathname.startsWith(p)) ||
     /^\/u\/buyers\/[^/]+/.test(loc.pathname);
   if (hidden || role === "partner" || loc.pathname === "/p") return null;
   return (

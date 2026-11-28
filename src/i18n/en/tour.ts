@@ -16,7 +16,7 @@ export const EN_TOUR: Record<string, string> = {
   "2. Một tấm ảnh": "2. One photo",
   "AI (Claude trên máy chủ, hoặc YOLO chạy ngay trong trình duyệt khi offline) nhận diện từng vật.":
     "The AI (Claude on the server, or YOLO running in your browser when offline) recognises every item.",
-  "Chọn ảnh mẫu “Đống máy tính cũ”": "Pick the sample photo “Old computers”",
+  "Chọn ảnh mẫu “Đống máy tính cũ”": "Pick the sample photo “Pile of old computers”",
   "3. Giá gắn trên từng vật + Lá chắn an toàn": "3. A price on every item + Safety Shield",
   "Khung và giá cho từng loại. Kéo xuống: đánh dấu kính vỡ, kim tiêm, pin phồng để cô chú ve chai biết trước.":
     "A box and a price for each material. Scroll down to flag broken glass, needles or swollen batteries so the collector knows in advance.",

@@ -32,3 +32,8 @@ ml/runs/countlab/*
 !ml/runs/countlab/selected.json
 ml/runs/*.log
 ml/runs/vechai/
+ml/runs/gpu_inbox/
+
+# Media tạm / video lớn (tải lên YouTube, không để trong git)
+submission/media/_work/
+submission/media/*.mp4
