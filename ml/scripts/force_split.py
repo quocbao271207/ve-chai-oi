@@ -31,7 +31,7 @@ def main() -> None:
             if not ip.exists():
                 missing += 1
                 continue
-            hh = hashlib.md5(lp.read_bytes()).hexdigest()[:12] if lp.exists() else "-"
+            hh = hashlib.md5(lp.read_text(encoding="utf-8").replace("\r", "").strip().encode()).hexdigest()[:12] if lp.exists() else "-"
             same += hh == h
             diff += hh != h
         extra = sum(1 for p in (Y / "images" / "val").glob("*.jpg") if p.stem not in man)
